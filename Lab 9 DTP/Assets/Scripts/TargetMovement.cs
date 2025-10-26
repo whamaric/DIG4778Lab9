@@ -54,4 +54,10 @@ public class TargetMovement : MonoBehaviour
             Destroy(gameObject);
         }
     }
+
+    public int Direction
+    {
+        get => direction;
+        set => direction = value;
+    }
 }

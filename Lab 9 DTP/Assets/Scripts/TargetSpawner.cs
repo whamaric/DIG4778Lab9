@@ -28,6 +28,7 @@ public class TargetSpawner : MonoBehaviour
             targetComponent.Speed = product.Speed;
             targetComponent.Size = product.Size;
             targetComponent.TargetColor = product.Color;
+            targetComponent.PrefabType = 0; // Fast target
         }
     }
 
@@ -44,6 +45,7 @@ public class TargetSpawner : MonoBehaviour
             targetComponent.Speed = product.Speed;
             targetComponent.Size = product.Size;
             targetComponent.TargetColor = product.Color;
+            targetComponent.PrefabType = 1; // Large target
         }
     }
 }

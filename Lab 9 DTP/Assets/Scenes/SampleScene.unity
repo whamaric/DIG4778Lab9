@@ -229,6 +229,8 @@ MonoBehaviour:
   screenPadding: 0.5
   bulletPool: {fileID: 1971838596}
   firePoint: {fileID: 631061345}
+  transformSaver: {fileID: 1971838599}
+  scoreManager: {fileID: 1971838594}
 --- !u!65 &233475076
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -890,6 +892,7 @@ GameObject:
   - component: {fileID: 1971838596}
   - component: {fileID: 1971838598}
   - component: {fileID: 1971838597}
+  - component: {fileID: 1971838599}
   m_Layer: 0
   m_Name: GameManager
   m_TagString: Untagged
@@ -967,7 +970,24 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TargetSpawnManager
   targetSpawner: {fileID: 1971838597}
-  spawnInterval: 2
+  minSpawnInterval: 1
+  maxSpawnInterval: 2.5
+--- !u!114 &1971838599
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1971838593}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f59171ba8a0b2214aab1e2d5ba031c00, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::TransformSaver
+  saveFileName: positions.json
+  targetPrefabs:
+  - {fileID: 4090150961741145364, guid: ba550d303b7f5c64c809f9e0fca11277, type: 3}
+  - {fileID: 7245554645966193123, guid: 436e5540fa1ea4348b74aacc8d02aab4, type: 3}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0

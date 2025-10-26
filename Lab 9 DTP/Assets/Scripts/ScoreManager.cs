@@ -3,7 +3,7 @@ using TMPro;
 
 public class ScoreManager : MonoBehaviour
 {
-    public int Score { get; private set; }
+    public int Score { get; set; }
     public TextMeshProUGUI scoreText;
 
     void OnEnable()
@@ -26,6 +26,12 @@ public class ScoreManager : MonoBehaviour
         Score += points;
         UpdateScoreText();
         Debug.Log("Score: " + Score);
+    }
+
+    public void SetScore(int value)
+    {
+        Score = value;
+        UpdateScoreText();
     }
 
     void UpdateScoreText()
