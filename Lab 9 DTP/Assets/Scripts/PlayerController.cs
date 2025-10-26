@@ -58,6 +58,7 @@ public class PlayerController : MonoBehaviour, ISaveable
         {
             transformSaver?.SavePositions();
             SaveScore();
+            Debug.Log("Game Saved");
         }
 
         // Load
@@ -65,6 +66,7 @@ public class PlayerController : MonoBehaviour, ISaveable
         {
             transformSaver?.LoadPositions();
             LoadScore();
+            Debug.Log("Game Loaded");
         }
     }
 

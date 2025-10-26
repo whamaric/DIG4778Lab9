@@ -41,24 +41,26 @@ public class TransformSaver : MonoBehaviour
         string json = File.ReadAllText(path);
         var rawStates = JsonConvert.DeserializeObject<List<Newtonsoft.Json.Linq.JObject>>(json);
 
-        // Collect saved target IDs and states
+        // Restore player state
+        var player = saveables.OfType<PlayerController>().FirstOrDefault();
+        var playerState = rawStates.FirstOrDefault(s => s["id"] == null); // Player state has no "id"
+        if (player != null && playerState != null)
+            player.RestoreState(playerState);
+
+        // Restore targets as before (by id)
         var savedStates = new Dictionary<string, Newtonsoft.Json.Linq.JObject>();
         foreach (var state in rawStates)
         {
             if (state["id"] != null)
-            {
                 savedStates[state["id"].ToString()] = state;
-            }
         }
         var savedIds = new HashSet<string>(savedStates.Keys);
 
-        // Get all current targets in the scene
         var allTargets = GameObject.FindGameObjectsWithTag("Target")
             .Select(go => go.GetComponent<Target>())
             .Where(t => t != null)
             .ToList();
 
-        // Destroy targets that are not in the saved list and remove from saveables
         foreach (var target in allTargets)
         {
             if (!savedIds.Contains(target.UniqueId))
@@ -68,7 +70,6 @@ public class TransformSaver : MonoBehaviour
             }
         }
 
-        // Restore state for targets that exist and match by ID
         foreach (var target in allTargets)
         {
             if (savedStates.TryGetValue(target.UniqueId, out var state))
